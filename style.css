@@ -1,0 +1,171 @@
+/* --- THEME VARIABLES --- */
+:root {
+    --color-rose-light: #FFB6E5;
+    --color-rose-mid:   #FF69B4;
+    --color-rose-soft:  #FFD9F3;
+    --color-rose-deep:  #3a011d;
+    --color-gold:       #FFD700;
+}
+
+/* --- CORE LAYOUT --- */
+html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #FFB6E5 0%, #FF8CCB 30%, transparent 60%),
+                radial-gradient(circle at bottom, #3a011d 0%, #050006 80%);
+    background-color: #050006;
+    color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* --- BACKGROUNDS --- */
+#canvas-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Floating Cake */
+.floating-cake {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 150px; opacity: 0.03;
+    animation: floatCake 20s ease-in-out infinite;
+    pointer-events: none; z-index: 0;
+}
+@media (max-width: 768px) { .floating-cake { font-size: 80px; opacity: 0.05; } }
+@keyframes floatCake {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    50% { transform: translate(-40%, -60%) rotate(10deg); }
+}
+
+/* --- SCROLL CONTAINER --- */
+#scroll-container {
+    position: relative; z-index: 10;
+    width: 100%; height: 100%;
+    overflow-y: auto; overflow-x: hidden;
+    display: none;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- TYPOGRAPHY --- */
+.cursive-font { font-family: 'Great Vibes', cursive; }
+.serif-font   { font-family: 'Playfair Display', serif; }
+.font-hand    { font-family: 'Caveat', cursive; }
+
+.gradient-text {
+    background: linear-gradient(to right, var(--color-rose-soft), #fff, var(--color-rose-light));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+/* --- COMPONENTS --- */
+
+/* Intro */
+#intro-screen {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: radial-gradient(circle, var(--color-rose-deep) 0%, #000 90%);
+    transition: opacity 0.8s ease-in-out;
+    padding: 20px;
+}
+.intro-border {
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.2), inset 0 0 20px rgba(255, 105, 180, 0.1);
+}
+.heart-btn {
+    font-size: 80px; color: var(--color-rose-light);
+    filter: drop-shadow(0 0 20px var(--color-rose-mid));
+    animation: beat 1.5s infinite; cursor: pointer;
+    transition: transform 0.2s;
+}
+.heart-btn:active { transform: scale(0.9); }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } }
+
+/* Premium Glass Card */
+.glass {
+    background: rgba(255, 182, 229, 0.08);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 182, 229, 0.3);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+    position: relative;
+}
+.glass::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+}
+
+/* Surprise Box */
+.surprise-box {
+    background: repeating-linear-gradient(135deg, #2b0a1a, #2b0a1a 10px, #4a0424 10px, #4a0424 20px);
+    border: 2px dashed var(--color-rose-light);
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: all 0.3s;
+}
+.surprise-box:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(255,182,229,0.3); }
+.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* 3D Photo */
+.photo-card { perspective: 1000px; margin-bottom: 2rem; }
+.photo-inner {
+    transform-style: preserve-3d; transition: transform 0.3s ease-out;
+    border-radius: 16px; border: 4px solid var(--color-rose-light);
+    background: #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    position: relative; overflow: hidden;
+}
+.photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    color: var(--color-rose-light); text-align: center;
+    padding: 30px 10px 15px; font-family: 'Great Vibes', cursive; font-size: 1.5rem;
+}
+
+/* Animations */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.float-heart {
+    position: fixed; font-size: 24px; pointer-events: none;
+    animation: floatUp 1.5s ease-out forwards; z-index: 999;
+}
+@keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
+
+/* Audio Button */
+#music-btn {
+    position: fixed; top: 20px; right: 20px; z-index: 200;
+    width: 45px; height: 45px; border-radius: 50%;
+    background: rgba(255,182,229,0.2); backdrop-filter: blur(5px);
+    border: 1px solid var(--color-rose-light); color: var(--color-rose-light);
+    display: none; justify-content: center; align-items: center; cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,182,229,0.4);
+}
+#music-btn.playing { animation: spin 4s linear infinite; border-color: #fff; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Footer */
+.custom-footer {
+    background: linear-gradient(to top, #0f0206, #2d0a16);
+    border-top: 1px solid rgba(255,182,229,0.15);
+}
+.btn-social {
+    transition: all 0.3s;
+}
+.btn-social:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,105,180,0.4); }
+
+/* Floral Decoration Classes */
+.flower-icon {
+    position: absolute; opacity: 0.3; color: var(--color-rose-mid);
+    pointer-events: none; z-index: 0;
+}
+.animate-sway { animation: sway 3s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }

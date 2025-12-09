@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Anniversary Nidhi & Mohit | From Ashish</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DECORATION -->
+    <div class="floating-cake">🎂</div>
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- AUDIO -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/17/audio_8c89b9d332.mp3?filename=a-gentle-love-11634.mp3" type="audio/mpeg">
+    </audio>
+    <div id="music-btn" onclick="toggleAudio()"><i class="fas fa-music"></i></div>
+
+    <!-- INTRO SCREEN -->
+    <div id="intro-screen">
+        <div class="glass intro-border p-10 rounded-3xl text-center max-w-sm mx-4 relative overflow-hidden w-full">
+            <div class="absolute inset-0 bg-pink-500/10 blur-xl"></div>
+            <!-- Decorative Flowers -->
+            <i class="fas fa-spa flower-icon text-3xl top-4 left-4 animate-sway"></i>
+            <i class="fas fa-spa flower-icon text-3xl bottom-4 right-4 animate-sway" style="animation-delay: 1s;"></i>
+
+            <div class="relative z-10">
+                <h3 class="text-xs tracking-[0.4em] uppercase mb-4 text-[#FFB6E5]">Anniversary Special</h3>
+                <h1 class="text-5xl cursive-font gradient-text mb-6 drop-shadow-lg">
+                    Mausi Ji &<br> Mausa Ji
+                </h1>
+                <div class="heart-btn mx-auto mb-6" onclick="startExperience()">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <p class="text-pink-200 text-sm animate-pulse">Tap Heart to Begin</p>
+                <p class="text-[10px] text-gray-400 mt-2">~ Made with ❤️ by Ashish ~</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SCROLL CONTENT -->
+    <div id="scroll-container">
+        <div class="w-full flex flex-col items-center pt-12">
+            
+            <!-- INNER CONTENT WRAPPER -->
+            <div class="w-full max-w-3xl px-4 flex flex-col items-center pb-12">
+
+                <!-- HEADER -->
+                <div class="text-center mb-16 reveal w-full" onclick="createHeart(event)">
+                    <div class="inline-block px-4 py-1 rounded-full border border-pink-500/30 bg-black/30 text-pink-300 text-[10px] tracking-widest mb-4">
+                        EST. 09 DEC 2023
+                    </div>
+                    <h1 class="text-6xl md:text-8xl cursive-font gradient-text mb-2 drop-shadow-2xl">
+                        Nidhi & Mohit
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl serif-font text-white mb-4">
+                        Happy Anniversary
+                    </h2>
+                    <p class="text-pink-100/80 text-sm italic max-w-md mx-auto">
+                        "Aapki jodi hamesha salamat rahe, bas yahi dua hai."
+                    </p>
+                </div>
+
+                <!-- TIME COUNTER -->
+                <div class="glass p-6 w-full mb-16 reveal text-center relative" onclick="createHeart(event)">
+                    <i class="fas fa-fan flower-icon text-2xl top-2 right-2 opacity-20"></i>
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FFB6E5] to-transparent"></div>
+                    <h3 class="text-xl font-bold text-[#FFB6E5] mb-4 serif-font">Time of Togetherness</h3>
+                    <div id="time-counter" class="grid grid-cols-4 gap-2 md:gap-4"></div>
+                </div>
+
+                <!-- LOVE CALCULATOR -->
+                <div class="glass p-8 w-full mb-16 reveal text-center border-l-4 border-[#FFB6E5]" onclick="createHeart(event)">
+                    <h3 class="text-3xl font-hand text-[#FFB6E5] mb-2">Destiny Check 💘</h3>
+                    <p class="text-gray-300 mb-6 text-sm">Let's see what the stars say...</p>
+                    
+                    <div id="love-result" class="text-6xl font-black text-white mb-6 hidden drop-shadow-lg">0%</div>
+                    
+                    <button id="calc-btn" onclick="calculateLove()" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full font-bold shadow-lg active:scale-95 transition w-full md:w-auto">
+                        Calculate Love Score
+                    </button>
+                </div>
+
+                <!-- WISHES -->
+                <div class="w-full mb-16 reveal" onclick="createHeart(event)">
+                    <h3 class="text-center text-3xl serif-font text-white mb-8">Dil Se Wishes 💝</h3>
+                    
+                    <div class="glass p-8 mb-6 text-center transform hover:scale-[1.02] transition duration-500">
+                        <i class="fas fa-crown text-[#FFD700] text-2xl absolute -top-3 -left-3 transform -rotate-12"></i>
+                        <div class="text-5xl mb-4">✨</div>
+                        <p class="font-hand text-2xl md:text-3xl text-[#FFB6E5] mb-4 leading-relaxed">
+                            "Jab aap dono saath hote ho,<br>toh normal din bhi festival lagta hai."
+                        </p>
+                        <p class="text-xs text-pink-200 tracking-widest uppercase">~ From Ashish ~</p>
+                    </div>
+
+                    <div class="glass p-8 text-center border-r-4 border-[#FFB6E5]/80">
+                        <div class="text-4xl mb-4">🥂</div>
+                        <p class="text-sm md:text-base text-pink-50 leading-relaxed">
+                            Happy Anniversary Mausi Ji & Mausa Ji! <br>
+                            Mere liye aap dono sirf relatives nahi, pura <span class="font-bold text-[#FFB6E5]">support system</span> ho. 
+                            Dua hai ki aapka har saal pichle saal se zyada khubsurat ho – zyada trips, zyada photos, aur cute fights! 💑
+                        </p>
+                    </div>
+                </div>
+
+                <!-- VIRTUAL CAKE -->
+                <div class="w-full mb-16 reveal text-center">
+                    <div class="relative inline-block cursor-pointer hover:scale-110 transition" onclick="spawnCakeConfetti(event)">
+                        <div class="absolute inset-0 bg-pink-500 blur-2xl opacity-30 rounded-full"></div>
+                        <div class="relative text-7xl md:text-8xl animate-bounce">🎂</div>
+                    </div>
+                    <h3 class="mt-4 text-xl text-[#FFB6E5] font-bold">Virtual Cake Cutting</h3>
+                    <p class="text-gray-400 text-xs mt-1">Tap the cake for blessings!</p>
+                </div>
+
+                <!-- GALLERY -->
+                <div class="w-full mb-16 reveal">
+                    <h3 class="text-center text-3xl serif-font text-white mb-8">Memories 📸</h3>
+                    
+                    <div class="photo-card" onmousemove="rotateCard(event, this)" onmouseleave="resetCard(this)">
+                        <div class="photo-inner">
+                            <img src="https://res.cloudinary.com/dwmj6up6j/image/upload/v1765268674/WhatsApp_Image_2025-12-09_at_13.47.26_hxphgb.jpg" 
+                                 onerror="this.src='https://placehold.co/600x400/3a011d/FFB6E5?text=Love+Story'" alt="Memory 1">
+                            <div class="photo-caption">Together Forever</div>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" onmousemove="rotateCard(event, this)" onmouseleave="resetCard(this)">
+                        <div class="photo-inner">
+                            <img src="https://res.cloudinary.com/dwmj6up6j/image/upload/v1765268674/WhatsApp_Image_2025-12-09_at_13.47.25_lvb8pq.jpg" 
+                                 onerror="this.src='https://placehold.co/600x400/3a011d/FFB6E5?text=Endless+Smiles'" alt="Memory 2">
+                            <div class="photo-caption">Endless Smiles</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SURPRISE BOXES -->
+                <div class="w-full mb-12 reveal grid gap-6 md:grid-cols-2">
+                    <!-- Gift -->
+                    <div id="gift-box" class="surprise-box glass p-6 text-center rounded-2xl" onclick="revealGift()">
+                        <div class="text-6xl mb-2">🎁</div>
+                        <h2 class="text-lg font-bold text-[#FFB6E5]">Hidden Gift</h2>
+                        <p class="text-gray-300 text-xs">Tap to Open</p>
+                        <div id="gift-content" class="hidden mt-4 opacity-0 transition-opacity duration-1000">
+                            <div class="p-1 bg-white rotate-2 shadow-lg inline-block">
+                                <img src="https://res.cloudinary.com/dwmj6up6j/image/upload/v1765268674/WhatsApp_Image_2025-12-09_at_13.48.51_pcoiig.jpg" class="w-32" alt="Hidden">
+                            </div>
+                            <p class="text-[#FFB6E5] font-hand text-xl mt-2">Always Smiling!</p>
+                        </div>
+                    </div>
+                    <!-- Prank -->
+                    <div id="prank-box" class="surprise-box glass p-6 text-center rounded-2xl border-red-400/50" onclick="triggerPrank()">
+                        <div class="text-6xl mb-2 animate-pulse">🎉</div>
+                        <h2 class="text-lg font-bold text-red-400">Party Box</h2>
+                        <p class="text-red-200/70 text-xs font-bold uppercase">Do Not Open!</p>
+                    </div>
+                </div>
+
+            </div> <!-- End Inner Content -->
+
+            <!-- FOOTER -->
+            <footer class="custom-footer w-full text-white py-12 px-4 mt-auto">
+                <div class="container mx-auto text-center max-w-4xl">
+                    <p class="font-hand text-4xl mb-4 text-[#FFB6E5]">Crafted with love ❤️ by Ashish Pal</p>
+                    <p class="mb-8 text-gray-400 text-sm">Want a special website like this? Let's create something beautiful!</p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-10">
+                        <a href="https://wa.me/919354368207" target="_blank" class="btn-social bg-green-600 text-white font-bold py-3 px-6 rounded-full flex items-center shadow-lg text-sm md:text-base">
+                            <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                        </a>
+                        <a href="https://www.instagram.com/ashish._.pal3" target="_blank" class="btn-social bg-pink-600 text-white font-bold py-3 px-6 rounded-full flex items-center shadow-lg text-sm md:text-base">
+                            <i class="fab fa-instagram mr-2"></i>Ashish
+                        </a>
+                        <a href="https://www.instagram.com/ishika_pal098?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-social bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold py-3 px-6 rounded-full flex items-center shadow-lg text-sm md:text-base">
+                            <i class="fas fa-birthday-cake mr-2"></i>Ishika Insta
+                        </a>
+                    </div>
+
+                    <div class="border-t border-gray-700/50 pt-8">
+                        <h3 class="text-lg font-bold text-[#FFB6E5]">If this made you smile...</h3>
+                        <button onclick="openPaymentModal()" class="mt-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold py-3 px-8 rounded-full shadow-lg btn-social">
+                            Buy me a Pizza 🍕
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    
+    <!-- Party Modal -->
+    <div id="party-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full text-center relative border-4 border-red-500 transform scale-90 transition-transform">
+            <button onclick="closeModal('party-modal')" class="absolute -top-4 -right-4 h-10 w-10 bg-red-600 text-white rounded-full shadow-lg font-bold">&times;</button>
+            <h2 class="text-2xl font-black text-red-600 mb-4 uppercase">Khol Diya?! 😜</h2>
+            <p class="text-gray-700 mb-4 text-sm font-medium">
+                Warning thi na! Ab rule ye hai: <strong>Party aapko deni padegi</strong>.
+                Pizza, Dinner ya Ashish ko Treat! 🍕
+            </p>
+            <a href="upi://pay?pa=paytovivek@ikwik&pn=Ashish%20Pal&tn=Anniversary%20Party%20Fund%20for%20Ashish&cu=INR" class="block w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-3 rounded-xl shadow-lg">
+                <i class="fas fa-wallet mr-2"></i> Send Party Fund
+            </a>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-[60] p-4 transition-all opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center relative transform scale-95 transition-transform">
+            <button onclick="closeModal('payment-modal')" class="absolute -top-4 -right-4 h-10 w-10 bg-gray-200 text-gray-700 rounded-full shadow-lg font-bold hover:bg-red-500 hover:text-white transition">&times;</button>
+            <h2 class="text-2xl font-bold mb-2 font-hand text-pink-600">Treat the Dev!</h2>
+            <p class="text-gray-500 mb-4 text-xs">Scan QR with any UPI app</p>
+            <div class="bg-pink-50 p-2 rounded-lg inline-block mb-4 border border-pink-100">
+                <img src="https://res.cloudinary.com/dwmj6up6j/image/upload/v1753440487/upi_uvxa01.jpg" alt="UPI QR" class="w-40 h-40 mix-blend-multiply">
+            </div>
+            <p class="text-xs font-mono bg-gray-100 p-1 rounded text-gray-600 mb-4">paytovivek@ikwik</p>
+            <a href="upi://pay?pa=paytovivek@ikwik&pn=Ashish%20Pal&tn=Pizza%20for%20the%20awesome%20website!" class="block w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-blue-700 transition">
+                <i class="fas fa-mobile-alt mr-2"></i> Open UPI App
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
